@@ -24,10 +24,10 @@ function handleError(response, loading) {
     } else if (response.errorCode === 'INVALID_TOKEN') {
       if (loading) {
         $("#invalid-link").show();
-        $("#new-link").attr('href', './solicitar-nova-senha?email=' + getParameterByName('email'));
+        $("#new-link").attr('href', './solicitar-nova-senha?email=' + encodeURIComponent(getParameterByName('email') || ''));
       } else {
         $("#expired-link").show();
-        $("#new-link2").attr('href', './solicitar-nova-senha?email=' + getParameterByName('email'));
+        $("#new-link2").attr('href', './solicitar-nova-senha?email=' + encodeURIComponent(getParameterByName('email') || ''));
 
       }
       showGenericError = false;
@@ -196,7 +196,7 @@ async function init() {
       }
     }
 
-    const res = await fetch(`${window.apiURL}/reset-password?email=${email}&r=${r}&n=${n}&t=${t}&h=${h}`, {
+    const res = await fetch(`${window.apiURL}/reset-password?email=${encodeURIComponent(email)}&r=${r}&n=${n}&t=${t}&h=${h}`, {
       method: "GET"
     });
 

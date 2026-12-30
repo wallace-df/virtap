@@ -24,7 +24,7 @@ function handleError(response) {
       $("#invalid-parameters").show();
       showGenericError = false;
     } else if (response.errorCode === 'INVALID_VERIFICATION') {
-      $("#new-link").attr('href', '/login-com-senha?email=' + email);
+      $("#new-link").attr('href', '/login-com-senha?email=' + encodeURIComponent(email || ''));
       $("#invalid-link").show();
       showGenericError = false;
     } else if (response.errorCode === 'ALREADY_VERIFIED') {
@@ -55,7 +55,7 @@ async function init() {
       }
     }
 
-    const res = await fetch(`${window.apiURL}/verify-account?email=${email}&r=${r}&n=${n}&t=${t}&h=${h}`, {
+    const res = await fetch(`${window.apiURL}/verify-account?email=${encodeURIComponent(email)}&r=${r}&n=${n}&t=${t}&h=${h}`, {
       method: "GET"
     });
 
